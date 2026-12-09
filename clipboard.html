@@ -1,28 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phone to PC clipboard</title>
-</head>
+<html>
 <body>
-    <button id="copy-btn" type="button">複製純文字</button>
 
-<script>
-  const btn = document.getElementById('copy-btn');
-  const plainText = 'https://open.spotify.com/track/7zxikeAavSLQVGocbK2nau?si=JGvno73MQXaSjPmN0mXmpA&utm_source=copy-link&sci=spotify%3Acard-config%3A0jKjdkaZMDM9gmSg94iAAk';
+    <button onclick="copyText()">Copy</button>
 
-  btn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(plainText);
-      const originalText = btn.textContent;
-      btn.textContent = '已複製！';
-      setTimeout(() => (btn.textContent = originalText), 1500);
-    } catch {
-      btn.textContent = '複製失敗';
-    }
-  });
-</script>
+    <br><br>
+
+    <textarea id="myText">
+Write your text here.
+    </textarea>
+
+    <script>
+        function copyText() {
+            var text = document.getElementById("myText");
+
+            text.select();
+            navigator.clipboard.writeText(text.value);
+        }
+    </script>
 
 </body>
 </html>
