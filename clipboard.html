@@ -4,13 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Phone to PC clipboard</title>
-    <style>
-        .box{
-            font-size: medium;
-        }
-    </style>
 </head>
 <body>
-    <div class="box"><h1>text</h1></div>
+    <button id="copy-btn" type="button">複製純文字</button>
+
+<script>
+  const btn = document.getElementById('copy-btn');
+  const plainText = 'TEXT';
+
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(plainText);
+      const originalText = btn.textContent;
+      btn.textContent = '已複製！';
+      setTimeout(() => (btn.textContent = originalText), 1500);
+    } catch {
+      btn.textContent = '複製失敗';
+    }
+  });
+</script>
+
 </body>
 </html>
